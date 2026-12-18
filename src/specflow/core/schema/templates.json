@@ -1,0 +1,36 @@
+{
+  "templates": [
+    {
+      "id": "blank",
+      "name": "空白規格（核心九章）",
+      "description": "從核心九章開始，可隨時視需求掛載資料庫、架構部署、測試分層或安全模組。",
+      "defaultModules": [],
+      "defaultAreas": ["資料清單", "目前狀態／選取值", "載入與操作狀態"],
+      "chapterNaDefaults": {}
+    },
+    {
+      "id": "web_component",
+      "name": "前端互動組件 + API",
+      "description": "適合表單組件、連動選擇器與前後端搭配練習，預設啟用測試分層與除錯模擬模組。",
+      "defaultModules": ["testing_debug_strategy"],
+      "defaultAreas": ["資料清單", "目前選取值", "載入與操作狀態"],
+      "chapterNaDefaults": {}
+    },
+    {
+      "id": "fullstack_service",
+      "name": "前後端分離完整服務",
+      "description": "涵蓋核心九章加上資料庫設計、系統架構部署、測試分層與除錯模擬，適合正式專案與中大型功能。",
+      "defaultModules": ["db_schema", "architecture_deploy", "testing_debug_strategy"],
+      "defaultAreas": ["核心領域資料", "介面操作狀態", "載入與錯誤狀態"],
+      "chapterNaDefaults": {}
+    },
+    {
+      "id": "backend_api",
+      "name": "純後端 API / MCP / CLI 服務",
+      "description": "聚焦介面契約、資料模型、資料庫與非功能安全；純 UI 互動章節可依實際需要標記不適用。",
+      "defaultModules": ["db_schema", "architecture_deploy", "nfr_security"],
+      "defaultAreas": ["核心輸入／請求模型", "持久化領域實體", "輸出／錯誤回應模型"],
+      "chapterNaDefaults": {}
+    }
+  ]
+}

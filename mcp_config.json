@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "specflow": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/specflow",
+        "specflow-mcp"
+      ]
+    }
+  }
+}

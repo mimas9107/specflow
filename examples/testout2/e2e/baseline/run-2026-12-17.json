@@ -1,0 +1,43 @@
+{
+  "id": "run-2026-12-17",
+  "name": "v0.1.3 驗收",
+  "version": "0.1.3",
+  "createdAt": "2026-12-17T16:00:00Z",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "登錄成功建立帳戶",
+      "status": "passed",
+      "failureReason": null,
+      "checkedAt": "2026-12-17T15:58:00Z"
+    },
+    {
+      "id": "TC-002",
+      "title": "重複註冊顯示錯誤",
+      "status": "failed",
+      "failureReason": "預期 E409，實際回 500",
+      "checkedAt": "2026-12-17T15:59:00Z"
+    },
+    {
+      "id": "TC-003",
+      "title": "登出清除工作階段",
+      "status": "passed",
+      "failureReason": null,
+      "checkedAt": "2026-12-17T15:57:00Z"
+    },
+    {
+      "id": "TC-004",
+      "title": "密碼錯誤三次鎖定",
+      "status": "failed",
+      "failureReason": "鎖定提示未出現",
+      "checkedAt": "2026-12-17T15:56:00Z"
+    },
+    {
+      "id": "TC-005",
+      "title": "重設密碼寄送郵件",
+      "status": "not-run",
+      "failureReason": null,
+      "checkedAt": "2026-12-17T15:50:00Z"
+    }
+  ]
+}

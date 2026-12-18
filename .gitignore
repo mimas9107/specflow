@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.venv*
+dist/
+build/
+.coverage
+htmlcov/
+
+# SQLite
+*.sqlite3*
+*.db
+
+# 環境變數
+.env
+.env.*
+!.env.example
+
+# Node / Playwright（examples/）
+node_modules/
+test-results/
+playwright-report/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

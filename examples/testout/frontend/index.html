@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>會議室預約選擇器</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 42rem;
+        line-height: 1.6;
+      }
+      #selector {
+        display: grid;
+        gap: 0.75rem;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+      }
+      #selector label {
+        display: block;
+      }
+      #selector select,
+      #selector input,
+      #selector button {
+        font: inherit;
+        margin-top: 0.25rem;
+        width: 100%;
+      }
+      [role="status"] {
+        color: #b00020;
+        min-height: 1.5em;
+        margin: 0;
+      }
+      #events {
+        white-space: pre-wrap;
+        background: #f6f6f6;
+        padding: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>會議室預約選擇器</h1>
+    <p>依 SPEC v0.2.0 實作的示意頁。預設查詢日期為 2026-12-18。</p>
+    <div id="selector"></div>
+
+    <h2>change 事件紀錄</h2>
+    <pre id="events"></pre>
+
+    <div id="debug" hidden>
+      <h2>除錯開關（需以 ROOM_DEBUG=1 啟動後端）</h2>
+      <button type="button" data-mode="off">off</button>
+      <button type="button" data-mode="next">next</button>
+      <button type="button" data-mode="always">always</button>
+    </div>
+
+    <script src="room-logic.js"></script>
+    <script src="room-selector.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var events = document.getElementById("events");
+        var selector = RoomSelector.createRoomSelector({
+          root: document.getElementById("selector"),
+          apiBase: "http://localhost:8000",
+          date: "2026-12-18",
+        });
+        document
+          .getElementById("selector")
+          .addEventListener("change", function (event) {
+            if (!(event instanceof CustomEvent)) return;
+            if (!event.detail || typeof event.detail !== "object") return;
+            events.textContent += JSON.stringify(event.detail) + "\n";
+          });
+        selector.load("2026-12-18");
+
+        if (new URLSearchParams(location.search).get("debug") === "1") {
+          var debug = document.getElementById("debug");
+          debug.hidden = false;
+          debug.addEventListener("click", function (event) {
+            var mode = event.target.getAttribute("data-mode");
+            if (!mode) return;
+            fetch("http://localhost:8000/api/_debug/failure", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ mode: mode }),
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

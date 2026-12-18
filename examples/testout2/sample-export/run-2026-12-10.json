@@ -1,0 +1,22 @@
+{
+  "id": "run-2026-12-10",
+  "name": "v0.1.2 驗收",
+  "version": "0.1.2",
+  "createdAt": "2026-12-10T10:00:00Z",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "登錄成功建立帳戶",
+      "status": "passed",
+      "failureReason": null,
+      "checkedAt": "2026-12-10T09:55:00Z"
+    },
+    {
+      "id": "TC-002",
+      "title": "重複註冊顯示錯誤",
+      "status": "passed",
+      "failureReason": null,
+      "checkedAt": "2026-12-10T09:56:00Z"
+    }
+  ]
+}

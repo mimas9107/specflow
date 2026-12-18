@@ -1,0 +1,11 @@
+node_modules/
+dist/
+server/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results/
+playwright-report/
+e2e/.export-runtime*
+.ruff_cache/
+.DS_Store

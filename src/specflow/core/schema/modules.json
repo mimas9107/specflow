@@ -1,0 +1,92 @@
+{
+  "modules": [
+    {
+      "id": "db_schema",
+      "title": "資料庫設計（DB Schema）",
+      "purpose": "定義資料表結構、主鍵/外鍵、唯一性約束、索引與欄位設計理由。",
+      "fields": [
+        { "key": "engine", "label": "資料庫引擎", "optional": false, "options": ["SQLite", "PostgreSQL", "MySQL", "其他"] },
+        { "key": "ddl", "label": "DDL / 建表語句", "optional": false, "codeLang": "sql" },
+        { "key": "migration_strategy", "label": "Migration 與資料演化策略", "optional": true }
+      ],
+      "lists": [
+        {
+          "key": "design_notes",
+          "label": "關鍵欄位與約束理由",
+          "fields": [
+            { "key": "target", "label": "欄位或約束", "optional": false },
+            { "key": "rationale", "label": "設計理由與限制", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture_deploy",
+      "title": "系統架構與部署",
+      "purpose": "說明服務切分、架構拓撲、跨來源與網路設定、環境變數與專案目錄結構。",
+      "fields": [
+        { "key": "topology_mermaid", "label": "系統架構圖（Mermaid）", "optional": true, "codeLang": "mermaid" },
+        { "key": "network_cors", "label": "埠口、網路綁定與 CORS 設定", "optional": false },
+        { "key": "directory_tree", "label": "預期目錄結構", "optional": true, "codeLang": "text" }
+      ],
+      "lists": [
+        {
+          "key": "env_vars",
+          "label": "環境變數",
+          "fields": [
+            { "key": "name", "label": "變數名稱", "optional": false },
+            { "key": "default_value", "label": "預設值", "optional": true },
+            { "key": "purpose", "label": "用途說明", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing_debug_strategy",
+      "title": "測試分層與除錯模擬",
+      "purpose": "規劃單元／整合／E2E 自動測試分層，以及驗證失敗與延遲狀態用的除錯開關。",
+      "fields": [
+        { "key": "debug_guard", "label": "除錯功能啟用條件（避免外洩至正式環境）", "optional": true }
+      ],
+      "lists": [
+        {
+          "key": "test_layers",
+          "label": "測試分層",
+          "fields": [
+            { "key": "layer", "label": "層級", "optional": false, "options": ["後端單元/API", "前端純邏輯單元", "整合測試", "端對端 E2E", "手動驗收"] },
+            { "key": "tool", "label": "測試工具與指令", "optional": false },
+            { "key": "scope", "label": "驗證範圍", "optional": false }
+          ]
+        },
+        {
+          "key": "debug_switches",
+          "label": "測試用模擬開關",
+          "fields": [
+            { "key": "mechanism", "label": "開關方式（環境變數／API／Query）", "optional": false },
+            { "key": "behavior", "label": "模擬行為說明", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nfr_security",
+      "title": "非功能需求與安全",
+      "purpose": "定義認證授權、資料敏感性、效能/逾時/限流閾值與稽核追蹤要求。",
+      "fields": [
+        { "key": "auth_model", "label": "認證與權限隔離模型", "optional": false },
+        { "key": "data_privacy", "label": "敏感資料與加密／遮罩規則", "optional": false },
+        { "key": "performance_limits", "label": "逾時、大小上限與速率限制", "optional": true }
+      ],
+      "lists": [
+        {
+          "key": "security_controls",
+          "label": "安全與防呆控制項",
+          "fields": [
+            { "key": "threat", "label": "風險或異常情境", "optional": false },
+            { "key": "mitigation", "label": "防禦或驗證措施", "optional": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

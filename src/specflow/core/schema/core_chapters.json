@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "notes": {
+    "key": "notes",
+    "label": "補充說明",
+    "optional": true,
+    "hint": "資料範圍限制、特殊規則，或交給 AI 實作時需注意的事項"
+  },
+  "chapters": [
+    {
+      "id": "goal_scope",
+      "title": "這次要做出什麼？",
+      "purpose": "界定使用對象、使用入口、核心情境，以及本次包含與明確不包含的範圍。",
+      "fields": [
+        {
+          "key": "audience",
+          "label": "使用對象",
+          "optional": false,
+          "options": ["一般使用者", "會員", "內部人員／行員", "系統管理員", "開發者／外部系統"]
+        },
+        {
+          "key": "screen",
+          "label": "在哪個畫面或入口使用",
+          "optional": false
+        },
+        {
+          "key": "scenario",
+          "label": "使用情境",
+          "optional": false
+        }
+      ],
+      "lists": [
+        {
+          "key": "tasks",
+          "label": "使用者要完成的事情",
+          "fields": [
+            { "key": "text", "label": "使用者要完成的事情", "optional": false }
+          ]
+        },
+        {
+          "key": "included",
+          "label": "本次包含的功能",
+          "fields": [
+            { "key": "text", "label": "本次包含的功能", "optional": false }
+          ]
+        },
+        {
+          "key": "excluded",
+          "label": "本次不包含的功能",
+          "fields": [
+            { "key": "text", "label": "本次不包含的功能", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api_contract",
+      "title": "系統對外或前後端要交換什麼資料？",
+      "purpose": "決定資料來源、API 拆合權衡、每支 API 的 Request / Response 與失敗契約。",
+      "fields": [
+        {
+          "key": "needed",
+          "label": "是否需要 API",
+          "optional": false,
+          "options": ["需要 API", "不需要 API"]
+        },
+        {
+          "key": "source",
+          "label": "資料取得方式",
+          "optional": false,
+          "options": ["呼叫後端 API", "外部頁面／宿主提供", "本機靜態資料", "資料庫／檔案直接讀取"]
+        },
+        {
+          "key": "reason",
+          "label": "API 拆分或合併的理由",
+          "optional": false
+        }
+      ],
+      "lists": [
+        {
+          "key": "apis",
+          "label": "API",
+          "skipWhenField": { "key": "needed", "equals": "不需要 API" },
+          "fields": [
+            { "key": "name", "label": "API 名稱", "optional": false },
+            { "key": "purpose", "label": "什麼時候呼叫、拿來做什麼", "optional": false },
+            {
+              "key": "method",
+              "label": "取得方式",
+              "optional": false,
+              "options": ["GET 讀取", "POST 新增", "PUT 更新", "PATCH 部分更新", "DELETE 刪除"]
+            },
+            { "key": "path", "label": "網址路徑", "optional": false },
+            { "key": "request", "label": "送出的內容（Request JSON）", "optional": true, "isJson": true },
+            { "key": "response", "label": "回傳的內容（Response JSON）", "optional": false, "isJson": true },
+            { "key": "failure", "label": "失敗時回傳什麼", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data_structures",
+      "title": "資料與狀態要怎麼放？",
+      "purpose": "以資料區 JSON 實例定義清單、選取值／核心實體與載入狀態，並逐欄說明型別、必填與用途。",
+      "hasAreas": true,
+      "fields": [],
+      "lists": []
+    },
+    {
+      "id": "responsibility_contract",
+      "title": "哪個部分負責什麼？",
+      "purpose": "釐清元件、外層頁面、後端與外部系統的責任邊界與介面契約，避免重複處理。",
+      "fields": [],
+      "lists": [
+        {
+          "key": "parts",
+          "label": "責任分工",
+          "fields": [
+            { "key": "name", "label": "模組或組件名稱", "optional": false },
+            { "key": "owns", "label": "負責什麼", "optional": false },
+            { "key": "notOwns", "label": "不負責什麼", "optional": true },
+            { "key": "input", "label": "外部提供什麼", "optional": false },
+            { "key": "output", "label": "操作後交回什麼", "optional": false },
+            { "key": "backend", "label": "後端／底層負責什麼", "optional": false },
+            { "key": "props", "label": "輸入介面／Props（進階）", "optional": true },
+            { "key": "events", "label": "輸出事件／Events（進階）", "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interaction_rules",
+      "title": "操作或事件發生後，系統與畫面怎麼變？",
+      "purpose": "以規則表列出操作前狀態、觸發動作、系統處理與結果，並輔以流程圖表達分支。",
+      "hasFlow": true,
+      "fields": [],
+      "lists": [
+        {
+          "key": "rules",
+          "label": "操作規則",
+          "fields": [
+            { "key": "before", "label": "操作前狀態", "optional": false },
+            { "key": "action", "label": "使用者操作／觸發事件", "optional": false },
+            { "key": "process", "label": "系統處理", "optional": false },
+            { "key": "after", "label": "操作後結果", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error_handling",
+      "title": "發生問題時，系統與畫面怎麼處理？",
+      "purpose": "明確定義各類異常時保留什麼、清空什麼、提示文案與恢復／重試手段。",
+      "fields": [],
+      "lists": [
+        {
+          "key": "errors",
+          "label": "例外情境",
+          "fields": [
+            {
+              "key": "problem",
+              "label": "發生什麼問題",
+              "optional": false,
+              "options": ["查無資料", "網路中斷", "資料載入失敗", "輸入格式不符", "權限不足", "版本衝突"]
+            },
+            { "key": "keep", "label": "哪些資料保留", "optional": false },
+            { "key": "clear", "label": "哪些資料清空", "optional": false },
+            { "key": "message", "label": "畫面或回應顯示什麼訊息", "optional": false },
+            { "key": "available", "label": "哪些操作仍可使用", "optional": false },
+            { "key": "retry", "label": "如何重試或恢復", "optional": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lifecycle_and_cache",
+      "title": "資料什麼時候載入、快取或更新？",
+      "purpose": "決定初次載入時機、重新取得條件、快取共用、更新期間狀態與失敗重試。",
+      "fields": [
+        {
+          "key": "first",
+          "label": "第一次載入時機",
+          "optional": false,
+          "options": ["畫面開啟時", "使用者操作時", "由外部頁面提供", "服務啟動時"]
+        },
+        {
+          "key": "reload",
+          "label": "哪些操作會重新取得資料",
+          "optional": false,
+          "options": ["按重新整理", "篩選條件改變", "資料版本變更", "不重新取得"]
+        },
+        {
+          "key": "cache",
+          "label": "是否共用或快取",
+          "optional": false,
+          "options": ["不共用、不快取", "同頁面共用", "跨頁面共用快取", "HTTP Cache / ETag"]
+        },
+        {
+          "key": "loading",
+          "label": "更新期間如何顯示",
+          "optional": false,
+          "options": ["顯示載入提示", "顯示骨架畫面", "停用相關欄位或按鈕", "背景靜默更新"]
+        },
+        {
+          "key": "preserve",
+          "label": "更新期間是否保留原本資料",
+          "optional": false,
+          "options": ["保留原本資料", "清空原本資料"]
+        },
+        {
+          "key": "retry",
+          "label": "載入失敗如何重試",
+          "optional": false,
+          "options": ["提供重試按鈕", "使用者重新操作", "自動重試並限制次數"]
+        }
+      ],
+      "lists": []
+    },
+    {
+      "id": "acceptance_cases",
+      "title": "怎麼確認功能做對了？",
+      "purpose": "以 Given / When / Then 撰寫可執行測案，區分需求規定與補充假設，作為實作後驗收依據。",
+      "fields": [],
+      "lists": [
+        {
+          "key": "cases",
+          "label": "測案",
+          "fields": [
+            { "key": "code", "label": "編號", "optional": true },
+            { "key": "name", "label": "案例名稱", "optional": false },
+            { "key": "before", "label": "操作前狀態（Given）", "optional": false },
+            { "key": "steps", "label": "操作步驟（When）", "optional": false },
+            { "key": "expected", "label": "預期結果（Then）", "optional": false },
+            {
+              "key": "origin",
+              "label": "來源分類",
+              "optional": true,
+              "options": ["需求規定", "補充邊界／待確認"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implementation_delivery",
+      "title": "要用什麼做，最後交什麼？",
+      "purpose": "指定技術棧、資料來源、執行環境、啟動指令、預計交付物與待確認事項。",
+      "fields": [
+        {
+          "key": "frontend",
+          "label": "前端技術",
+          "optional": false,
+          "options": ["Vue 3 + TypeScript", "React + TypeScript", "原生 HTML / JavaScript", "不需要前端"]
+        },
+        {
+          "key": "backend",
+          "label": "後端技術",
+          "optional": false,
+          "options": ["Python / FastAPI", "Node.js", "Java / Spring Boot", "Go", "不需要後端"]
+        },
+        {
+          "key": "source",
+          "label": "資料來源",
+          "optional": false,
+          "options": ["真實 API", "資料庫", "提供的靜態資料", "Mock 資料"]
+        },
+        {
+          "key": "environment",
+          "label": "執行環境",
+          "optional": false,
+          "options": ["本機瀏覽器", "Python 3.11+ (uv)", "Node.js 22+", "Docker"]
+        },
+        {
+          "key": "start",
+          "label": "啟動方式",
+          "optional": false
+        },
+        {
+          "key": "open_questions",
+          "label": "待確認事項與假設清單",
+          "optional": true
+        }
+      ],
+      "lists": [
+        {
+          "key": "deliverables",
+          "label": "預計交付內容",
+          "fields": [
+            {
+              "key": "text",
+              "label": "交付項目",
+              "optional": false,
+              "options": ["原始碼", "README 與啟動說明", "CHANGELOG", "測試程式與測試報告", "畫面截圖"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
