@@ -22,6 +22,11 @@ def main() -> None:
     lp = sub.add_parser("list-projects", help="列出指定帳戶下的專案")
     lp.add_argument("--profile", default="default")
 
+    dp = sub.add_parser("delete-project", help="永久刪除專案及其所有規格與凍結版本（不會刪除實作目錄）")
+    dp.add_argument("--profile", default="default")
+    dp.add_argument("--project", required=True)
+    dp.add_argument("--confirm", required=True, help="再次輸入專案 slug，須與 --project 完全相同才會刪除")
+
     st = sub.add_parser("status", help="檢視指定規格的完成進度與驗證狀態")
     st.add_argument("--profile", default="default")
     st.add_argument("--project", required=True)
@@ -35,6 +40,8 @@ def main() -> None:
     ex.add_argument("--out", help="寫出檔案路徑；未指定時輸出至 stdout")
 
     args = parser.parse_args()
+    if args.cmd == "delete-project" and args.confirm != args.project:
+        parser.error("--confirm 與 --project 不一致，未刪除任何資料")
     svc = SpecFlowService(args.db)
     try:
         if args.cmd == "init-db":
@@ -43,6 +50,9 @@ def main() -> None:
             print(json.dumps(svc.list_profiles(), ensure_ascii=False, indent=2))
         elif args.cmd == "list-projects":
             print(json.dumps(svc.list_projects(profile=args.profile), ensure_ascii=False, indent=2))
+        elif args.cmd == "delete-project":
+            deleted = svc.delete_project(profile=args.profile, slug=args.project)
+            print(json.dumps({"ok": True, "deleted": deleted}, ensure_ascii=False, indent=2))
         elif args.cmd == "status":
             print(json.dumps(svc.get_spec_status(profile=args.profile, project=args.project, spec=args.spec), ensure_ascii=False, indent=2))
         elif args.cmd == "export-version":

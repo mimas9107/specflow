@@ -115,6 +115,9 @@ uv run --directory ~/projects/specflow specflow-cli --db ~/.specflow/specflow.sq
 # 將已凍結版本匯出為 Markdown 檔案（例：v1 為 INIT.md、v2 為 SPEC.md）
 uv run --directory ~/projects/specflow specflow-cli --db ~/.specflow/specflow.sqlite3 export-version --project lunch-order --version 1 --out ./INIT.md
 uv run --directory ~/projects/specflow specflow-cli --db ~/.specflow/specflow.sqlite3 export-version --project lunch-order --version 2 --out ./SPEC.md
+
+# 永久刪除專案及其所有規格與版本（無法復原，請先備份資料庫；不會刪除實作目錄）
+uv run --directory ~/projects/specflow specflow-cli --db ~/.specflow/specflow.sqlite3 delete-project --project lunch-order --confirm lunch-order
 ```
 
 ---

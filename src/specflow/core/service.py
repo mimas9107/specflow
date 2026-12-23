@@ -103,6 +103,9 @@ class SpecFlowService:
             workspace_path=workspace_path,
         )
 
+    def delete_project(self, *, slug: str, profile: str = "default") -> dict[str, Any]:
+        return self.store.delete_project(profile, slug)
+
     def list_projects(self, profile: str = "default") -> list[dict[str, Any]]:
         return self.store.list_projects(profile)
 

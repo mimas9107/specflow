@@ -9,6 +9,14 @@ document_version: "0.1.3"
 
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **專案刪除（`specflow-cli delete-project`）**：新增 `SpecFlowStore.delete_project` 與 `SpecFlowService.delete_project`，連帶刪除所屬規格與凍結版本；CLI 須以 `--confirm` 再次輸入相同 slug。刻意不提供 MCP Tool，避免 AI Agent 誤刪。
+
+### Changed
+- **互動選單優先（`SKILL.md`、`stage1_interview_guide.md`）**：開場確認、方案選擇與凍結確認優先使用環境提供的互動提問工具（如 Claude Code 的 `AskUserQuestion`），無此工具時改用編號文字選項；有未完成草稿時須先詢問是否接續。
+
 ## [0.1.3] - 2026-12-17
 
 ### Changed

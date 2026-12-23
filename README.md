@@ -110,6 +110,8 @@ uv sync
 PYTHONPATH=src python3 -m specflow.cli --db ./specflow.sqlite3 init-db
 PYTHONPATH=src python3 -m specflow.cli --db ./specflow.sqlite3 list-projects
 PYTHONPATH=src python3 -m specflow.cli --db ./specflow.sqlite3 export-version --project my-app --version 1 --out INIT.md
+# 永久刪除專案及其所有規格與版本（無法復原，請先備份資料庫；--confirm 須與 --project 相同）
+PYTHONPATH=src python3 -m specflow.cli --db ./specflow.sqlite3 delete-project --project my-app --confirm my-app
 ```
 
 ---

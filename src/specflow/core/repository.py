@@ -247,6 +247,13 @@ class SpecFlowStore:
             )
         return self.get_project(profile_slug, project_slug)
 
+    def delete_project(self, profile_slug: str, project_slug: str) -> dict[str, Any]:
+        """永久刪除專案；所屬規格與凍結版本由外鍵 ON DELETE CASCADE 一併移除。"""
+        with self.lock, self.db:
+            project = self.get_project(profile_slug, project_slug)
+            self.db.execute("DELETE FROM projects WHERE id = ?", (project["id"],))
+        return project
+
     def list_projects(self, profile_slug: str) -> list[dict[str, Any]]:
         profile = self.get_profile(profile_slug)
         with self.lock:
